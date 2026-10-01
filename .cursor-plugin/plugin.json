@@ -1,0 +1,11 @@
+{
+  "name": "ship-check",
+  "description": "Scan a deployed app URL for exposed keys, open Supabase tables and missing security headers before launch.",
+  "version": "0.2.0",
+  "author": { "name": "Matt Turley", "email": "matt@uxcontinuum.com" },
+  "homepage": "https://uxcontinuum.com/ship-check",
+  "repository": "https://github.com/turleydesigns/ship-check",
+  "license": "MIT",
+  "keywords": ["security", "supabase", "secrets", "deploy"],
+  "logo": "assets/logo.png"
+}

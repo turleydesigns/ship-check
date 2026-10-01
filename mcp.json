@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "ship-check": {
+      "url": "https://uxcontinuum.com/api/mcp"
+    }
+  }
+}

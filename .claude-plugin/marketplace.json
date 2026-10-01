@@ -1,0 +1,11 @@
+{
+  "name": "uxcontinuum",
+  "owner": { "name": "Matt Turley", "email": "matt@uxcontinuum.com" },
+  "plugins": [
+    {
+      "name": "ship-check",
+      "source": "./",
+      "description": "Scan a deployed app URL for exposed keys, open Supabase tables and missing security headers before launch."
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "name": "ship-check",
+  "displayName": "Ship Check",
+  "version": "0.2.0",
+  "description": "Scan a deployed app URL for exposed keys, open Supabase tables and missing security headers before launch. Remote MCP server plus a skill that tells the agent when to run it.",
+  "author": { "name": "Matt Turley", "email": "matt@uxcontinuum.com", "url": "https://uxcontinuum.com" },
+  "homepage": "https://uxcontinuum.com/ship-check",
+  "repository": "https://github.com/turleydesigns/ship-check",
+  "license": "MIT",
+  "keywords": ["security", "supabase", "rls", "secrets", "deploy", "lovable", "bolt", "vibe-coding", "launch"]
+}
