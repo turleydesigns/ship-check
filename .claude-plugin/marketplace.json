@@ -1,6 +1,10 @@
 {
   "name": "uxcontinuum",
-  "owner": { "name": "Matt Turley", "email": "matt@uxcontinuum.com" },
+  "description": "Continuum tools for coding agents: Ship Check scans a deployed app for exposed keys, open Supabase tables and missing security headers.",
+  "owner": {
+    "name": "Matt Turley",
+    "email": "matt@uxcontinuum.com"
+  },
   "plugins": [
     {
       "name": "ship-check",
