@@ -3,4 +3,4 @@ description: Run Ship Check on the live URL after deploying a web app
 alwaysApply: false
 ---
 
-After deploying a web app (or before saying it is ready to launch), call the `ship_check` MCP tool on its live URL. Fix every `fix_before_launch` finding (rotate any exposed key first, enable Supabase RLS, add missing security headers), redeploy, then re-run `ship_check` with `fresh: true`. Only scan apps the user owns. Never call `request_human_review` unless the user asks for a human review.
+After deploying a web app (or before saying it is ready to launch), call the `ship_check` MCP tool on its live URL. Fix every `fix_before_launch` finding (rotate any exposed key first, enable Supabase RLS, add missing security headers), redeploy, then re-run `ship_check` with `fresh: true`. Only scan apps the user owns.

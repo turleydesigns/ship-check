@@ -4,12 +4,12 @@ description: Scan a deployed web app's live URL for exposed secret keys, Supabas
 license: MIT
 metadata:
   homepage: https://uxcontinuum.com/ship-check
-  mcp-server: https://uxcontinuum.com/api/mcp
+  mcp-server: https://uxcontinuum.com/api/mcp/ship-check
 ---
 
 # Ship Check
 
-Ship Check scans a live, deployed app from the outside, the way a visitor or attacker sees it. It is an MCP tool on a free, no-signup remote server: `https://uxcontinuum.com/api/mcp` (Streamable HTTP, no auth).
+Ship Check scans a live, deployed app from the outside, the way a visitor or attacker sees it. It is an MCP tool on a free, no-signup remote server: `https://uxcontinuum.com/api/mcp/ship-check` (Streamable HTTP, no auth).
 
 ## When to run it
 
@@ -23,8 +23,8 @@ Do not run it on sites the user does not own or is not authorized to test.
 ## How
 
 1. Make sure the `ship-check` MCP server is connected. If it is not, add it:
-   - Claude Code: `claude mcp add --transport http ship-check https://uxcontinuum.com/api/mcp`
-   - Any other MCP client: remote server URL `https://uxcontinuum.com/api/mcp`, transport Streamable HTTP, no auth.
+   - Claude Code: `claude mcp add --transport http ship-check https://uxcontinuum.com/api/mcp/ship-check`
+   - Any other MCP client: remote server URL `https://uxcontinuum.com/api/mcp/ship-check`, transport Streamable HTTP, no auth.
 2. Call `ship_check` with the live URL, e.g. `{"url": "https://my-app.lovable.app"}`.
 3. Read `verdict` and `findings`. Every non-green finding has a `fix`.
 4. Fix the `fix_before_launch` items first, in the codebase you are working in:
@@ -36,10 +36,13 @@ Do not run it on sites the user does not own or is not authorized to test.
 
 ## What it checks (and what it does not)
 
-Checks: secret keys in the HTML and up to 3 same-origin JS bundles (Stripe, AWS, OpenAI, Anthropic, Supabase secret and service_role keys), whether the Supabase tables `profiles` and `users` return rows to the public anon key, security headers (HSTS, CSP, clickjacking, nosniff, Referrer-Policy), HTTPS and server errors, up to 6 internal links, response time, whether login and pricing are linked from the homepage, and whether AI crawlers see server-rendered content.
+Checks: secret keys in the homepage, up to 19 more of the app's own pages and every same-origin script they load (Stripe, AWS, OpenAI, Anthropic, GitHub, SendGrid, Slack, Supabase secret and service_role keys), whether the Supabase tables `profiles` and `users` return rows to the public anon key, admin pages and APIs open without login, whether checkout reaches a payment provider, security headers (HSTS, CSP, clickjacking, nosniff, Referrer-Policy), HTTPS and server errors, broken internal links, response time, whether AI crawlers see server-rendered content, and retiring OpenAI model IDs in the shipped code.
 
 It does not read source code, log in, or test every table or route. A clean result is not a security audit. Say so when you report a clean result.
 
-## Human review
+## Other checks on the same server
 
-If the user wants a senior engineer to look at the app by hand, call `request_human_review` with the `scan_id` and the user's own email, but only after the user agrees. It returns a $299 Stripe Checkout link and a booking link for the user to open. The tool charges nothing and sends no email.
+- `seen_by_ai_check(url)`: what AI crawlers get from one page.
+- `check_connector_signin(url)`: a remote MCP server's public OAuth discovery, the way Claude and ChatGPT read it.
+- `check_model_cutoffs(text)`: retiring OpenAI model IDs in pasted code or a workflow export.
+- `check_lemon_squeezy_exit(url or text)`: what a Lemon Squeezy seller has to move before March 31, 2027.
