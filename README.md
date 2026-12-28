@@ -1,5 +1,7 @@
 # Ship Check
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-turleydesigns-ship-check-97cd9f81/badge.svg)](https://www.tensorblock.co/mcp/servers/github-turleydesigns-ship-check-97cd9f81)
+
 Ship Check scans a deployed web app from the outside and tells your coding agent what to fix before launch: secret keys exposed in the page or its JS bundles, Supabase tables anyone can read with the public anon key, missing security headers, HTTPS and server errors, broken links, slow responses, and pages AI crawlers see as empty. Every finding comes with a concrete fix.
 
 It is a free remote MCP server (no signup, no API key) plus a skill that tells agents like Claude Code and Cursor when to run it: after every deploy of an app built with Lovable, Bolt, Cursor, v0, Replit or similar.
